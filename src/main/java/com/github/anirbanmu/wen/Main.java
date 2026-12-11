@@ -27,7 +27,9 @@ import java.util.function.BooleanSupplier;
 
 public class Main {
     public static void main(String[] args) {
-        Log.info("startup.java", "version", Runtime.version());
+        Log.info("startup.java", "version", Runtime.version(),
+            "vendor", System.getProperty("java.vendor", "missing"),
+            "vendor_version", System.getProperty("java.vendor.version", "missing"));
         GcLog.install();
 
         String token = System.getenv("DISCORD_TOKEN");
