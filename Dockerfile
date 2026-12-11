@@ -1,7 +1,8 @@
 # --- build stage ---
 FROM maven:3-amazoncorretto-25-alpine AS build
 
-RUN apk add --no-cache binutils
+RUN apk upgrade --no-cache && \
+    apk add --no-cache binutils
 
 WORKDIR /build
 COPY pom.xml formatter.xml ./
@@ -27,6 +28,8 @@ RUN jdeps \
 
 # --- runtime stage ---
 FROM alpine:3
+
+RUN apk upgrade --no-cache
 
 # Required at runtime:
 #   DISCORD_TOKEN          - Bot token
