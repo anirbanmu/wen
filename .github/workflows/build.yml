@@ -11,7 +11,7 @@ jobs:
     name: test
     runs-on: ubuntu-latest
     container:
-      image: maven:3-amazoncorretto-25-debian
+      image: maven:3-amazoncorretto-25-alpine
     steps:
       - uses: actions/checkout@v7
 
