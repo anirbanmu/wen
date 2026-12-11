@@ -15,6 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: install GNU tar
+        run: apk add --no-cache tar
+
       - name: cache maven deps
         uses: actions/cache@v6
         with:
